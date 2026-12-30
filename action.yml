@@ -1,0 +1,16 @@
+name: "LLM Site Audit"
+description: "Audit a static site directory for LLM discoverability (llms.txt, robots.txt, sitemap.xml, JSON-LD) and security hygiene."
+branding:
+  icon: "shield"
+  color: "gray-dark"
+inputs:
+  path:
+    description: "Path to static site directory"
+    required: false
+    default: "."
+runs:
+  using: "composite"
+  steps:
+    - name: Run llm-site-audit
+      shell: bash
+      run: python3 "${{ github.action_path }}/llm_site_audit.py" "${{ inputs.path }}"
